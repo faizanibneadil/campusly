@@ -8,6 +8,7 @@ export const Sections: CollectionConfig = {
         defaultColumns: ['displayName', 'shift', 'capacity', 'isActive'],
         listSearchableFields: ['displayName', 'name'],
     },
+    versions: false,
     access: {
         read: () => true,
         create: () => true,

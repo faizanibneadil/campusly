@@ -8,6 +8,7 @@ export const Classes: CollectionConfig = {
         defaultColumns: ['name', 'level', 'order', 'isActive'],
     },
     defaultSort: 'order',
+    versions: false,
     // TODO: tighten before launch (owner/admin create-update, staff read, no delete).
     // The multi-tenant plugin still limits every query to the user's campuses.
     access: {
