@@ -16,6 +16,12 @@ export const Sections: CollectionConfig = {
     },
     fields: [
         {
+            name: 'class',
+            type: 'relationship',
+            relationTo: 'classes',
+            index: true,
+        },
+        {
             name: 'name',
             type: 'text',
             admin: { width: '50%', description: 'e.g. A, B, Blue' },
