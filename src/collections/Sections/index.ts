@@ -5,7 +5,7 @@ export const Sections: CollectionConfig = {
     admin: {
         useAsTitle: 'displayName',
         group: 'Academics',
-        defaultColumns: ['displayName', 'shift', 'capacity', 'isActive'],
+        defaultColumns: ['displayName', 'shift', 'capacity'],
         listSearchableFields: ['displayName', 'name'],
     },
     versions: false,
@@ -47,7 +47,6 @@ export const Sections: CollectionConfig = {
                     admin: { width: '25%', description: 'Maximum students. Leave empty for no limit.' },
                 },
                 { name: 'room', type: 'text', admin: { width: '25%', description: 'e.g. Room 12' } },
-                { name: 'isActive', type: 'checkbox', defaultValue: true, admin: { width: '25%' } },
             ],
         },
         // Add once the staff collection exists:

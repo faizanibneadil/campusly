@@ -5,7 +5,7 @@ export const Classes: CollectionConfig = {
     admin: {
         useAsTitle: 'name',
         group: 'Academics',
-        defaultColumns: ['name', 'level', 'order', 'isActive'],
+        defaultColumns: ['name', 'level', 'order'],
     },
     defaultSort: 'order',
     versions: false,
@@ -38,12 +38,6 @@ export const Classes: CollectionConfig = {
 
                     min: 0,
                     admin: { width: '20%', description: 'Sort order and promotion sequence. Playgroup = 1, Nursery = 2 ...' },
-                },
-                {
-                    name: 'isActive',
-                    type: 'checkbox',
-                    defaultValue: true,
-                    admin: { width: '20%', description: 'Inactive classes are hidden from admissions and fee runs.' },
                 },
             ],
         },
@@ -82,7 +76,7 @@ export const Classes: CollectionConfig = {
             type: 'join',
             collection: 'sections',
             on: 'class',
-            admin: { defaultColumns: ['name', 'shift', 'capacity', 'isActive'] },
+            admin: { defaultColumns: ['name', 'shift', 'capacity'] },
         },
     ],
 }

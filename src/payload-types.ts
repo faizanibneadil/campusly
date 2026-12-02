@@ -467,10 +467,6 @@ export interface Class {
    * Sort order and promotion sequence. Playgroup = 1, Nursery = 2 ...
    */
   order?: number | null;
-  /**
-   * Inactive classes are hidden from admissions and fee runs.
-   */
-  isActive?: boolean | null;
   level?: ('pre-primary' | 'primary' | 'middle' | 'secondary' | 'higher-secondary' | 'o-level' | 'a-level') | null;
   /**
    * Where students go on promotion. Leave empty for the final class (they graduate).
@@ -513,7 +509,6 @@ export interface Section {
    * e.g. Room 12
    */
   room?: string | null;
-  isActive?: boolean | null;
   /**
    * Set automatically, e.g. Class 5 - A
    */
@@ -807,7 +802,6 @@ export interface ClassesSelect<T extends boolean = true> {
   name?: T;
   shortName?: T;
   order?: T;
-  isActive?: T;
   level?: T;
   nextClass?: T;
   sections?: T;
@@ -827,7 +821,6 @@ export interface SectionsSelect<T extends boolean = true> {
   shift?: T;
   capacity?: T;
   room?: T;
-  isActive?: T;
   displayName?: T;
   createdBy?: T;
   updatedBy?: T;
