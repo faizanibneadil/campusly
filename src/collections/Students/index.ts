@@ -1,5 +1,15 @@
 import type { CollectionBeforeChangeHook, CollectionBeforeValidateHook, CollectionConfig, Where } from 'payload'
 
+const guardianRelationOptions = [
+    { label: 'Father', value: 'father' },
+    { label: 'Mother', value: 'mother' },
+    { label: 'Brother', value: 'brother' },
+    { label: 'Sister', value: 'sister' },
+    { label: 'Uncle', value: 'uncle' },
+    { label: 'Aunt', value: 'aunt' },
+    { label: 'Grandparent', value: 'grandparent' },
+    { label: 'Other', value: 'other' },
+]
 
 export const Students: CollectionConfig = {
     slug: 'students',
@@ -15,7 +25,9 @@ export const Students: CollectionConfig = {
         update: ({ req }) => true,
         delete: ({ req }) => true,
     },
+    versions: false,
     fields: [
+        { name: 'photo', type: 'upload', relationTo: 'media', admin: { position: 'sidebar' } },
         {
             type: 'tabs',
             tabs: [
@@ -62,18 +74,33 @@ export const Students: CollectionConfig = {
                                 },
                             ],
                         },
-                        { name: 'photo', type: 'upload', relationTo: 'media' },
                     ],
                 },
                 {
                     label: 'Family',
                     fields: [
                         {
-                            name: 'guardians',
+                            type: 'row',
+                            fields: [
+                                {
+                                    name: 'primaryGuardian',
+                                    type: 'relationship',
+                                    relationTo: 'guardians',
+                                    admin: { width: '50%', description: 'Receives challans, alerts and portal access.' },
+                                },
+                                {
+                                    name: 'primaryGuardianRelation',
+                                    label: 'Relation',
+                                    type: 'select',
+                                    defaultValue: 'father',
+                                    options: guardianRelationOptions,
+                                    admin: { width: '50%' },
+                                },
+                            ],
+                        },
+                        {
+                            name: 'additionalGuardians',
                             type: 'array',
-
-                            minRows: 1,
-                            admin: { description: 'The primary guardian receives challans, alerts and portal access.' },
                             fields: [
                                 {
                                     type: 'row',
@@ -82,29 +109,18 @@ export const Students: CollectionConfig = {
                                         {
                                             name: 'relation',
                                             type: 'select',
-
                                             defaultValue: 'father',
-                                            options: [
-                                                { label: 'Father', value: 'father' },
-                                                { label: 'Mother', value: 'mother' },
-                                                { label: 'Brother', value: 'brother' },
-                                                { label: 'Sister', value: 'sister' },
-                                                { label: 'Uncle', value: 'uncle' },
-                                                { label: 'Aunt', value: 'aunt' },
-                                                { label: 'Grandparent', value: 'grandparent' },
-                                                { label: 'Other', value: 'other' },
-                                            ],
-                                            admin: { width: '30%' },
+                                            options: guardianRelationOptions,
+                                            admin: { width: '50%' },
                                         },
-                                        { name: 'isPrimary', type: 'checkbox', label: 'Primary', admin: { width: '20%' } },
                                     ],
                                 },
                             ],
                         },
                         { name: 'address', type: 'textarea', admin: { description: "Only if different from the primary guardian's." } },
                         {
-                            name: 'emergencyContact',
-                            type: 'group',
+                            name: 'emergencyContacts',
+                            type: 'array',
                             fields: [
                                 {
                                     type: 'row',

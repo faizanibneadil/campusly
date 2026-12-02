@@ -342,6 +342,7 @@ export interface Media {
 export interface Student {
   id: number;
   campus?: (number | null) | Campus;
+  photo?: (number | null) | Media;
   name?: string | null;
   fatherName?: string | null;
   gender?: ('male' | 'female') | null;
@@ -350,15 +351,16 @@ export interface Student {
    * 12345-1234567-1
    */
   bForm?: string | null;
-  photo?: (number | null) | Media;
   /**
-   * The primary guardian receives challans, alerts and portal access.
+   * Receives challans, alerts and portal access.
    */
-  guardians?:
+  primaryGuardian?: (number | null) | Guardian;
+  primaryGuardianRelation?:
+    ('father' | 'mother' | 'brother' | 'sister' | 'uncle' | 'aunt' | 'grandparent' | 'other') | null;
+  additionalGuardians?:
     | {
         guardian?: (number | null) | Guardian;
         relation?: ('father' | 'mother' | 'brother' | 'sister' | 'uncle' | 'aunt' | 'grandparent' | 'other') | null;
-        isPrimary?: boolean | null;
         id?: string | null;
       }[]
     | null;
@@ -366,11 +368,14 @@ export interface Student {
    * Only if different from the primary guardian's.
    */
   address?: string | null;
-  emergencyContact?: {
-    name?: string | null;
-    phone?: string | null;
-    relation?: string | null;
-  };
+  emergencyContacts?:
+    | {
+        name?: string | null;
+        phone?: string | null;
+        relation?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   admissionDate?: string | null;
   previousSchool?: string | null;
   previousClass?: string | null;
@@ -636,27 +641,29 @@ export interface CampusesSelect<T extends boolean = true> {
  */
 export interface StudentsSelect<T extends boolean = true> {
   campus?: T;
+  photo?: T;
   name?: T;
   fatherName?: T;
   gender?: T;
   dateOfBirth?: T;
   bForm?: T;
-  photo?: T;
-  guardians?:
+  primaryGuardian?: T;
+  primaryGuardianRelation?: T;
+  additionalGuardians?:
     | T
     | {
         guardian?: T;
         relation?: T;
-        isPrimary?: T;
         id?: T;
       };
   address?: T;
-  emergencyContact?:
+  emergencyContacts?:
     | T
     | {
         name?: T;
         phone?: T;
         relation?: T;
+        id?: T;
       };
   admissionDate?: T;
   previousSchool?: T;
