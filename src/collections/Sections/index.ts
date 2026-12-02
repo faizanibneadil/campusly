@@ -38,15 +38,14 @@ export const Sections: CollectionConfig = {
                         { label: 'Morning', value: 'morning' },
                         { label: 'Evening', value: 'evening' },
                     ],
-                    admin: { width: '25%' },
                 },
                 {
                     name: 'capacity',
                     type: 'number',
                     min: 1,
-                    admin: { width: '25%', description: 'Maximum students. Leave empty for no limit.' },
+                    admin: { description: 'Maximum students. Leave empty for no limit.' },
                 },
-                { name: 'room', type: 'text', admin: { width: '25%', description: 'e.g. Room 12' } },
+                { name: 'room', type: 'text', admin: { description: 'e.g. Room 12' } },
             ],
         },
         // Add once the staff collection exists:

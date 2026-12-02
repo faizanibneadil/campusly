@@ -25,19 +25,19 @@ export const Classes: CollectionConfig = {
                     name: 'name',
                     type: 'text',
 
-                    admin: { width: '40%', description: 'e.g. Class 5, Nursery, O-Level 1' },
+                    admin: { description: 'e.g. Class 5, Nursery, O-Level 1' },
                 },
                 {
                     name: 'shortName',
                     type: 'text',
-                    admin: { width: '20%', description: 'Printed on challans and cards, e.g. 5, NUR, OL1' },
+                    admin: { description: 'Printed on challans and cards, e.g. 5, NUR, OL1' },
                 },
                 {
                     name: 'order',
                     type: 'number',
 
                     min: 0,
-                    admin: { width: '20%', description: 'Sort order and promotion sequence. Playgroup = 1, Nursery = 2 ...' },
+                    admin: { description: 'Sort order and promotion sequence. Playgroup = 1, Nursery = 2 ...' },
                 },
             ],
         },
@@ -57,14 +57,12 @@ export const Classes: CollectionConfig = {
                         { label: 'O-Level', value: 'o-level' },
                         { label: 'A-Level', value: 'a-level' },
                     ],
-                    admin: { width: '50%' },
                 },
                 {
                     name: 'nextClass',
                     type: 'relationship',
                     relationTo: 'classes',
                     admin: {
-                        width: '50%',
                         description: 'Where students go on promotion. Leave empty for the final class (they graduate).',
                     },
                     filterOptions: ({ id }) => (id ? { id: { not_equals: id } } : true),
