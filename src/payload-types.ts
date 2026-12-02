@@ -159,6 +159,8 @@ export interface Config {
     users: User;
     media: Media;
     campuses: Campus;
+    students: Student;
+    guardians: Guardian;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -170,6 +172,8 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     campuses: CampusesSelect<false> | CampusesSelect<true>;
+    students: StudentsSelect<false> | StudentsSelect<true>;
+    guardians: GuardiansSelect<false> | GuardiansSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -333,6 +337,106 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "students".
+ */
+export interface Student {
+  id: number;
+  campus?: (number | null) | Campus;
+  name?: string | null;
+  fatherName?: string | null;
+  gender?: ('male' | 'female') | null;
+  dateOfBirth?: string | null;
+  /**
+   * 12345-1234567-1
+   */
+  bForm?: string | null;
+  photo?: (number | null) | Media;
+  /**
+   * The primary guardian receives challans, alerts and portal access.
+   */
+  guardians?:
+    | {
+        guardian?: (number | null) | Guardian;
+        relation?: ('father' | 'mother' | 'brother' | 'sister' | 'uncle' | 'aunt' | 'grandparent' | 'other') | null;
+        isPrimary?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Only if different from the primary guardian's.
+   */
+  address?: string | null;
+  emergencyContact?: {
+    name?: string | null;
+    phone?: string | null;
+    relation?: string | null;
+  };
+  admissionDate?: string | null;
+  previousSchool?: string | null;
+  previousClass?: string | null;
+  leavingCertificateReceived?: boolean | null;
+  /**
+   * B-Form copy, previous result, leaving certificate, photos.
+   */
+  documents?:
+    | {
+        title?: string | null;
+        file?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Internal notes. Not shown to parents.
+   */
+  notes?: string | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "guardians".
+ */
+export interface Guardian {
+  id: number;
+  campus?: (number | null) | Campus;
+  name?: string | null;
+  /**
+   * Format: 42101-1234567-1
+   */
+  cnic?: string | null;
+  phone?: string | null;
+  /**
+   * Leave empty if same as phone.
+   */
+  whatsapp?: string | null;
+  email?: string | null;
+  occupation?: string | null;
+  address?: string | null;
+  /**
+   * Login for the parent portal. Set when the parent is invited.
+   */
+  user?: (number | null) | User;
+  createdBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -366,6 +470,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'campuses';
         value: number | Campus;
+      } | null)
+    | ({
+        relationTo: 'students';
+        value: number | Student;
+      } | null)
+    | ({
+        relationTo: 'guardians';
+        value: number | Guardian;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -520,6 +632,70 @@ export interface CampusesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "students_select".
+ */
+export interface StudentsSelect<T extends boolean = true> {
+  campus?: T;
+  name?: T;
+  fatherName?: T;
+  gender?: T;
+  dateOfBirth?: T;
+  bForm?: T;
+  photo?: T;
+  guardians?:
+    | T
+    | {
+        guardian?: T;
+        relation?: T;
+        isPrimary?: T;
+        id?: T;
+      };
+  address?: T;
+  emergencyContact?:
+    | T
+    | {
+        name?: T;
+        phone?: T;
+        relation?: T;
+      };
+  admissionDate?: T;
+  previousSchool?: T;
+  previousClass?: T;
+  leavingCertificateReceived?: T;
+  documents?:
+    | T
+    | {
+        title?: T;
+        file?: T;
+        id?: T;
+      };
+  notes?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "guardians_select".
+ */
+export interface GuardiansSelect<T extends boolean = true> {
+  campus?: T;
+  name?: T;
+  cnic?: T;
+  phone?: T;
+  whatsapp?: T;
+  email?: T;
+  occupation?: T;
+  address?: T;
+  user?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -601,7 +777,7 @@ export interface CollectionsWidget {
 export interface CollectionQueryWidget {
   data?: {
     title?: string | null;
-    relatedCollection: 'users' | 'media' | 'campuses';
+    relatedCollection: 'users' | 'media' | 'campuses' | 'students' | 'guardians';
     where?:
       | {
           [k: string]: unknown;
@@ -623,7 +799,7 @@ export interface CollectionQueryWidget {
  */
 export interface ActivityWidget {
   data?: {
-    excludedCollections?: ('users' | 'media' | 'campuses')[] | null;
+    excludedCollections?: ('users' | 'media' | 'campuses' | 'students' | 'guardians')[] | null;
   };
   width: 'small' | 'medium' | 'large' | 'x-large' | 'full';
 }

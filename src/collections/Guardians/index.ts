@@ -9,7 +9,7 @@ export const Guardians: CollectionConfig = {
         update: ({ req }) => true,
         delete: ({ req }) => true,
     },
-    indexes: [{ fields: ['tenant', 'cnic'], unique: true }],
+    indexes: [{ fields: ['campus', 'cnic'], unique: true }],
     fields: [
         {
             name: 'name',
