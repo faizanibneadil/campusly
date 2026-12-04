@@ -161,19 +161,27 @@ export interface Config {
     campuses: Campus;
     students: Student;
     guardians: Guardian;
+    classes: Class;
+    sections: Section;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
     'payload-llm-instructions': PayloadLlmInstruction;
   };
-  collectionsJoins: {};
+  collectionsJoins: {
+    classes: {
+      sections: 'sections';
+    };
+  };
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     campuses: CampusesSelect<false> | CampusesSelect<true>;
     students: StudentsSelect<false> | StudentsSelect<true>;
     guardians: GuardiansSelect<false> | GuardiansSelect<true>;
+    classes: ClassesSelect<false> | ClassesSelect<true>;
+    sections: SectionsSelect<false> | SectionsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -442,6 +450,82 @@ export interface Guardian {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "classes".
+ */
+export interface Class {
+  id: number;
+  campus?: (number | null) | Campus;
+  /**
+   * e.g. Class 5, Nursery, O-Level 1
+   */
+  name?: string | null;
+  /**
+   * Printed on challans and cards, e.g. 5, NUR, OL1
+   */
+  shortName?: string | null;
+  /**
+   * Sort order and promotion sequence. Playgroup = 1, Nursery = 2 ...
+   */
+  order?: number | null;
+  level?: ('pre-primary' | 'primary' | 'middle' | 'secondary' | 'higher-secondary' | 'o-level' | 'a-level') | null;
+  /**
+   * Where students go on promotion. Leave empty for the final class (they graduate).
+   */
+  nextClass?: (number | null) | Class;
+  sections?: {
+    docs?: (number | Section)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  createdBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sections".
+ */
+export interface Section {
+  id: number;
+  campus?: (number | null) | Campus;
+  class?: (number | null) | Class;
+  /**
+   * e.g. A, B, Blue
+   */
+  name?: string | null;
+  shift?: ('morning' | 'evening') | null;
+  /**
+   * Maximum students. Leave empty for no limit.
+   */
+  capacity?: number | null;
+  /**
+   * e.g. Room 12
+   */
+  room?: string | null;
+  /**
+   * Set automatically, e.g. Class 5 - A
+   */
+  displayName?: string | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -483,6 +567,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'guardians';
         value: number | Guardian;
+      } | null)
+    | ({
+        relationTo: 'classes';
+        value: number | Class;
+      } | null)
+    | ({
+        relationTo: 'sections';
+        value: number | Section;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -703,6 +795,40 @@ export interface GuardiansSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "classes_select".
+ */
+export interface ClassesSelect<T extends boolean = true> {
+  campus?: T;
+  name?: T;
+  shortName?: T;
+  order?: T;
+  level?: T;
+  nextClass?: T;
+  sections?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sections_select".
+ */
+export interface SectionsSelect<T extends boolean = true> {
+  campus?: T;
+  class?: T;
+  name?: T;
+  shift?: T;
+  capacity?: T;
+  room?: T;
+  displayName?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -784,7 +910,7 @@ export interface CollectionsWidget {
 export interface CollectionQueryWidget {
   data?: {
     title?: string | null;
-    relatedCollection: 'users' | 'media' | 'campuses' | 'students' | 'guardians';
+    relatedCollection: 'users' | 'media' | 'campuses' | 'students' | 'guardians' | 'classes' | 'sections';
     where?:
       | {
           [k: string]: unknown;
@@ -806,7 +932,7 @@ export interface CollectionQueryWidget {
  */
 export interface ActivityWidget {
   data?: {
-    excludedCollections?: ('users' | 'media' | 'campuses' | 'students' | 'guardians')[] | null;
+    excludedCollections?: ('users' | 'media' | 'campuses' | 'students' | 'guardians' | 'classes' | 'sections')[] | null;
   };
   width: 'small' | 'medium' | 'large' | 'x-large' | 'full';
 }

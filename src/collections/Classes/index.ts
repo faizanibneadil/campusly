@@ -1,0 +1,80 @@
+import type { CollectionAfterChangeHook, CollectionBeforeValidateHook, CollectionConfig } from 'payload'
+
+export const Classes: CollectionConfig = {
+    slug: 'classes',
+    admin: {
+        useAsTitle: 'name',
+        group: 'Academics',
+        defaultColumns: ['name', 'level', 'order'],
+    },
+    defaultSort: 'order',
+    versions: false,
+    // TODO: tighten before launch (owner/admin create-update, staff read, no delete).
+    // The multi-tenant plugin still limits every query to the user's campuses.
+    access: {
+        read: () => true,
+        create: () => true,
+        update: () => true,
+        delete: () => true,
+    },
+    fields: [
+        {
+            type: 'row',
+            fields: [
+                {
+                    name: 'name',
+                    type: 'text',
+
+                    admin: { description: 'e.g. Class 5, Nursery, O-Level 1' },
+                },
+                {
+                    name: 'shortName',
+                    type: 'text',
+                    admin: { description: 'Printed on challans and cards, e.g. 5, NUR, OL1' },
+                },
+                {
+                    name: 'order',
+                    type: 'number',
+
+                    min: 0,
+                    admin: { description: 'Sort order and promotion sequence. Playgroup = 1, Nursery = 2 ...' },
+                },
+            ],
+        },
+        {
+            type: 'row',
+            fields: [
+                {
+                    name: 'level',
+                    type: 'select',
+
+                    options: [
+                        { label: 'Pre-primary', value: 'pre-primary' },
+                        { label: 'Primary (1-5)', value: 'primary' },
+                        { label: 'Middle (6-8)', value: 'middle' },
+                        { label: 'Secondary / Matric (9-10)', value: 'secondary' },
+                        { label: 'Higher secondary / Intermediate (11-12)', value: 'higher-secondary' },
+                        { label: 'O-Level', value: 'o-level' },
+                        { label: 'A-Level', value: 'a-level' },
+                    ],
+                },
+                {
+                    name: 'nextClass',
+                    type: 'relationship',
+                    relationTo: 'classes',
+                    admin: {
+                        description: 'Where students go on promotion. Leave empty for the final class (they graduate).',
+                    },
+                    filterOptions: ({ id }) => (id ? { id: { not_equals: id } } : true),
+                },
+            ],
+        },
+        {
+            name: 'sections',
+            type: 'join',
+            collection: 'sections',
+            on: 'class',
+            admin: { defaultColumns: ['name', 'shift', 'capacity'] },
+        },
+    ],
+}
