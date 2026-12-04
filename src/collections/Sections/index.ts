@@ -48,8 +48,7 @@ export const Sections: CollectionConfig = {
                 { name: 'room', type: 'text', admin: { description: 'e.g. Room 12' } },
             ],
         },
-        // Add once the staff collection exists:
-        // { name: 'classTeacher', type: 'relationship', relationTo: 'staff' },
+        { name: 'classTeacher', type: 'relationship', relationTo: 'teachers' },
         {
             name: 'displayName',
             type: 'text',

@@ -163,6 +163,7 @@ export interface Config {
     guardians: Guardian;
     classes: Class;
     sections: Section;
+    teachers: Teacher;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -182,6 +183,7 @@ export interface Config {
     guardians: GuardiansSelect<false> | GuardiansSelect<true>;
     classes: ClassesSelect<false> | ClassesSelect<true>;
     sections: SectionsSelect<false> | SectionsSelect<true>;
+    teachers: TeachersSelect<false> | TeachersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -509,10 +511,77 @@ export interface Section {
    * e.g. Room 12
    */
   room?: string | null;
+  classTeacher?: (number | null) | Teacher;
   /**
    * Set automatically, e.g. Class 5 - A
    */
   displayName?: string | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "teachers".
+ */
+export interface Teacher {
+  id: number;
+  campus?: (number | null) | Campus;
+  photo?: (number | null) | Media;
+  /**
+   * Optional login account for this teacher.
+   */
+  user?: (number | null) | User;
+  name?: string | null;
+  fatherOrHusbandName?: string | null;
+  gender?: ('male' | 'female') | null;
+  dateOfBirth?: string | null;
+  /**
+   * 12345-1234567-1
+   */
+  cnic?: string | null;
+  phone?: string | null;
+  /**
+   * Leave empty if same as phone.
+   */
+  whatsapp?: string | null;
+  email?: string | null;
+  address?: string | null;
+  /**
+   * Unique within the campus.
+   */
+  employeeNumber?: string | null;
+  designation?: ('teacher' | 'senior-teacher' | 'coordinator' | 'vice-principal' | 'principal' | 'other') | null;
+  employmentType?: ('permanent' | 'contract' | 'visiting') | null;
+  joiningDate?: string | null;
+  status?: ('active' | 'on-leave' | 'resigned') | null;
+  /**
+   * e.g. M.A. English, B.Ed
+   */
+  highestQualification?: string | null;
+  experienceYears?: number | null;
+  /**
+   * Subjects this teacher can teach.
+   */
+  subjects?: string[] | null;
+  basicSalary?: number | null;
+  bankName?: string | null;
+  accountTitle?: string | null;
+  /**
+   * Account number or IBAN
+   */
+  accountNumber?: string | null;
+  /**
+   * Internal notes.
+   */
+  notes?: string | null;
   createdBy?: {
     relationTo: 'users';
     value: number | User;
@@ -575,6 +644,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'sections';
         value: number | Section;
+      } | null)
+    | ({
+        relationTo: 'teachers';
+        value: number | Teacher;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -821,7 +894,43 @@ export interface SectionsSelect<T extends boolean = true> {
   shift?: T;
   capacity?: T;
   room?: T;
+  classTeacher?: T;
   displayName?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "teachers_select".
+ */
+export interface TeachersSelect<T extends boolean = true> {
+  campus?: T;
+  photo?: T;
+  user?: T;
+  name?: T;
+  fatherOrHusbandName?: T;
+  gender?: T;
+  dateOfBirth?: T;
+  cnic?: T;
+  phone?: T;
+  whatsapp?: T;
+  email?: T;
+  address?: T;
+  employeeNumber?: T;
+  designation?: T;
+  employmentType?: T;
+  joiningDate?: T;
+  status?: T;
+  highestQualification?: T;
+  experienceYears?: T;
+  subjects?: T;
+  basicSalary?: T;
+  bankName?: T;
+  accountTitle?: T;
+  accountNumber?: T;
+  notes?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
@@ -910,7 +1019,7 @@ export interface CollectionsWidget {
 export interface CollectionQueryWidget {
   data?: {
     title?: string | null;
-    relatedCollection: 'users' | 'media' | 'campuses' | 'students' | 'guardians' | 'classes' | 'sections';
+    relatedCollection: 'users' | 'media' | 'campuses' | 'students' | 'guardians' | 'classes' | 'sections' | 'teachers';
     where?:
       | {
           [k: string]: unknown;
@@ -932,7 +1041,8 @@ export interface CollectionQueryWidget {
  */
 export interface ActivityWidget {
   data?: {
-    excludedCollections?: ('users' | 'media' | 'campuses' | 'students' | 'guardians' | 'classes' | 'sections')[] | null;
+    excludedCollections?:
+      ('users' | 'media' | 'campuses' | 'students' | 'guardians' | 'classes' | 'sections' | 'teachers')[] | null;
   };
   width: 'small' | 'medium' | 'large' | 'x-large' | 'full';
 }

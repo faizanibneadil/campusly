@@ -6,6 +6,7 @@ import * as migration_20261202_063428_student_family_layout from './20261202_063
 import * as migration_20261202_072057_classes_sections from './20261202_072057_classes_sections';
 import * as migration_20261202_073013_classes_sections_no_versions from './20261202_073013_classes_sections_no_versions';
 import * as migration_20261202_153207_classes_sections_remove_is_active from './20261202_153207_classes_sections_remove_is_active';
+import * as migration_20261204_182059_teachers from './20261204_182059_teachers';
 
 export const migrations = [
   {
@@ -46,6 +47,11 @@ export const migrations = [
   {
     up: migration_20261202_153207_classes_sections_remove_is_active.up,
     down: migration_20261202_153207_classes_sections_remove_is_active.down,
-    name: '20261202_153207_classes_sections_remove_is_active'
+    name: '20261202_153207_classes_sections_remove_is_active',
+  },
+  {
+    up: migration_20261204_182059_teachers.up,
+    down: migration_20261204_182059_teachers.down,
+    name: '20261204_182059_teachers'
   },
 ];

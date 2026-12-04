@@ -69,7 +69,7 @@ export const Students: CollectionConfig = {
                                     type: 'text',
                                     admin: { width: '34%', description: '12345-1234567-1' },
                                     validate: (value: unknown) => {
-                                        return !value || 'B-Form must have 13 digits: 12345-1234567-1.'
+                                        return !value || /^\d{5}-\d{7}-\d$/.test(String(value)) || 'B-Form must look like 12345-1234567-1.'
                                     },
                                 },
                             ],
