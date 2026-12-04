@@ -16,6 +16,7 @@ import { Students } from './collections/Students'
 import { Guardians } from './collections/Guardians'
 import { Classes } from './collections/Classes'
 import { Sections } from './collections/Sections'
+import { Teachers } from './collections/Teachers'
 import { isSuperAdmin } from './access/isSuperAdmin'
 import type { Config } from './payload-types'
 
@@ -66,7 +67,7 @@ export default buildConfig({
   auth: {
     passwordHashIterations: 100000
   },
-  collections: [Users, Media, Campuses, Students, Guardians, Classes, Sections],
+  collections: [Users, Media, Campuses, Students, Guardians, Classes, Sections, Teachers],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
@@ -100,6 +101,7 @@ export default buildConfig({
         guardians: {},
         classes: {},
         sections: {},
+        teachers: {},
       },
       userHasAccessToAllTenants: (user) => isSuperAdmin(user),
       i18n: {
